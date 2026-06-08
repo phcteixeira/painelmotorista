@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  trips     Trip[]
+}
+
+model Trip {
+  id                   String   @id @default(cuid())
+  date                 DateTime
+  initialKm            Float
+  finalKm              Float
+  kmDriven             Float
+  earnings             Float
+  fuelLiters           Float
+  pricePerLiter        Float
+  fuelCost             Float
+  additionalCosts      Float    @default(0)
+  netProfit            Float
+  profitPerKm          Float
+  notes                String?
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
